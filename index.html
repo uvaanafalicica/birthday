@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Pavithran</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0%, #5c0030 0%, #1a000e 60%, #0d0008 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, 'Times New Roman', serif;
+      overflow: hidden;
+    }
+
+    /* ── Floating hearts background ── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .p {
+      position: absolute;
+      bottom: -40px;
+      color: #ff4d8d;
+      font-size: 18px;
+      opacity: 0;
+      animation: rise linear infinite;
+    }
+
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(0.6) rotate(-10deg); opacity: 0; }
+      10%  { opacity: 0.9; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-110vh) scale(1.3) rotate(15deg); opacity: 0; }
+    }
+
+    /* ── Main card ── */
+    .card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 40px 32px 44px;
+      max-width: 440px;
+      width: 90vw;
+      animation: appear 1.4s cubic-bezier(.22,1,.36,1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0)   scale(1); }
+    }
+
+    /* ── Title ── */
+    h1 {
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 700;
+      color: #FFD700;
+      letter-spacing: 4px;
+      text-align: center;
+      text-shadow:
+        0 0 12px #FFD70080,
+        0 0 40px #FF69B440;
+      animation: pulse-glow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse-glow {
+      from { text-shadow: 0 0 8px #FFD70060, 0 0 20px #FF69B420; }
+      to   { text-shadow: 0 0 30px #FFD700CC, 0 0 60px #FF1493AA; }
+    }
+
+    /* ── Photo container ── */
+    .photo-ring {
+      position: relative;
+      width: 220px;
+      height: 220px;
+    }
+
+    /* Orbiting hearts ring */
+    .ring-svg {
+      position: absolute;
+      inset: -30px;
+      width: calc(100% + 60px);
+      height: calc(100% + 60px);
+      animation: spin 10s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Square photo with rounded corners + glowing border */
+    .photo-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #FF1493;
+      box-shadow:
+        0 0 0 2px #FF69B466,
+        0 0 30px #FF149388,
+        0 0 70px #FF149333;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1);    box-shadow: 0 0 0 2px #FF69B466, 0 0 30px #FF149388, 0 0 70px #FF149333; }
+      14%      { transform: scale(1.05); box-shadow: 0 0 0 4px #FF69B488, 0 0 50px #FF1493BB, 0 0 90px #FF149355; }
+      28%      { transform: scale(1);   }
+      42%      { transform: scale(1.03); }
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fallback if no photo */
+    .photo-frame .no-photo {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #7a0040, #cc0066);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFD0E8;
+      font-size: 14px;
+      text-align: center;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .no-photo span { font-size: 40px; margin-bottom: 8px; }
+
+    /* ── Splash hearts that burst on load ── */
+    #splash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .sh {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 20px;
+      opacity: 0;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0%   { transform: translate(-50%,-50%) scale(0.2); opacity: 1; }
+      60%  { opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* ── Name ── */
+    .name {
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 700;
+      color: #FF80C0;
+      letter-spacing: 5px;
+      text-align: center;
+      text-shadow: 0 0 20px #FF69B466;
+    }
+
+    /* ── Quote box ── */
+    .quote-box {
+      max-width: 380px;
+      background: rgba(255, 20, 147, 0.08);
+      border: 1px solid rgba(255, 105, 180, 0.25);
+      border-radius: 16px;
+      padding: 20px 24px;
+      text-align: center;
+    }
+
+    .rose-icon {
+      font-size: 28px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .quote {
+      font-size: clamp(0.88rem, 2.6vw, 1rem);
+      line-height: 1.8;
+      color: #FFD0E8;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles"></div>
+
+  <div class="card">
+
+    <h1>Happy Birthday</h1>
+
+    <div class="photo-ring">
+
+      <!-- Orbiting hearts ring -->
+      <svg class="ring-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FF1493" opacity="0.75">
+          <text x="130" y="8"   font-size="16">❤</text>
+          <text x="220" y="55"  font-size="13">❤</text>
+          <text x="262" y="135" font-size="15">❤</text>
+          <text x="218" y="220" font-size="13">❤</text>
+          <text x="128" y="268" font-size="16">❤</text>
+          <text x="38"  y="220" font-size="13">❤</text>
+          <text x="6"   y="135" font-size="15">❤</text>
+          <text x="44"  y="55"  font-size="13">❤</text>
+        </g>
+      </svg>
+
+      <!-- Burst hearts on load -->
+      <div id="splash"></div>
+
+      <!-- ▼▼▼  CHANGE THIS to your photo filename  ▼▼▼ -->
+      <div class="photo-frame">
+        <img
+          src="photo.jpg"
+          alt="Birthday photo"
+          onerror="this.parentElement.innerHTML='<div class=\'no-photo\'><span>🎂</span>Add photo.jpg<br>in the same folder</div>'"
+        />
+      </div>
+
+    </div>
+
+    <div class="name">Pavithran</div>
+
+    <div class="quote-box">
+      <span class="rose-icon">🌹</span>
+      <p class="quote">
+        "My day is incomplete without hearing your voice.
+        With your voice comes soul-melting laughter,
+        which is all I need to have a great and happy day."
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    /* ── Floating hearts background ── */
+    const pool = document.getElementById('particles');
+    const chars = ['❤','♥','💖','💗','💓'];
+
+    function spawnParticle() {
+      const el = document.createElement('div');
+      el.className = 'p';
+      el.textContent = chars[Math.floor(Math.random() * chars.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 20) + 'px';
+      el.style.animationDuration = (4 + Math.random() * 5) + 's';
+      el.style.animationDelay = (Math.random() * 2) + 's';
+      el.style.color = `hsl(${330 + Math.random() * 40}, 90%, ${60 + Math.random() * 20}%)`;
+      pool.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }
+
+    for (let i = 0; i < 14; i++) setTimeout(spawnParticle, i * 200);
+    setInterval(spawnParticle, 600);
+
+    /* ── Burst hearts on load ── */
+    const splash = document.getElementById('splash');
+    const angles = [0, 45, 90, 135, 180, 225, 270, 315, 22, 67, 112, 157];
+
+    window.addEventListener('load', () => {
+      angles.forEach((angle, i) => {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'sh';
+          h.textContent = '❤';
+          const rad = (angle * Math.PI) / 180;
+          const dist = 90 + Math.random() * 50;
+          h.style.setProperty('--tx', `${Math.cos(rad) * dist - 10}px`);
+          h.style.setProperty('--ty', `${Math.sin(rad) * dist - 10}px`);
+          h.style.animationDelay = (i * 0.04) + 's';
+          h.style.color = `hsl(${330 + Math.random()*40}, 90%, 65%)`;
+          h.style.fontSize = (14 + Math.random() * 14) + 'px';
+          splash.appendChild(h);
+          setTimeout(() => h.remove(), 1500);
+        }, i * 40);
+      });
+    });
+  </script>
+</body>
+</html>
